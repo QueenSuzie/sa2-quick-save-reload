@@ -13,6 +13,7 @@ bool reloadDelay;
 bool forceReload;
 bool deleteMainFile;
 bool deleteChao;
+bool skipEmblems;
 static char* newSavePath;
 static char* slotSavePath;
 static std::string modPath;
@@ -46,6 +47,7 @@ void SetupDebugInfo(int scaleText, int colour);
 FunctionPointer(int, LoadSaveInGame, (char), 0x445100);
 VoidFunc(ResetTempAnimalCount, 0x4872C0);
 VoidFunc(Reset2PMenuOptionsAndOtherThings, 0x666790);
+DataPointer(unsigned int, SkipEmblems, 0x174B08C);
 
 extern "C"
 {
@@ -66,9 +68,15 @@ extern "C"
 		forceReload = configFile->getBool("QSRSettings", "ForceReload", false);
 		deleteMainFile = configFile->getBool("QSRSettings", "DeleteMainFile", true);
 		deleteChao = configFile->getBool("QSRSettings", "DeleteChao", false);
+		skipEmblems = configFile->getBool("QSRSettings", "SkipEmblems", false);
 
 		delete configFile;
 		// Config End
+
+		if (skipEmblems)
+		{
+			SkipEmblems = 1;
+		}
 
 		if (!enabled)
 		{

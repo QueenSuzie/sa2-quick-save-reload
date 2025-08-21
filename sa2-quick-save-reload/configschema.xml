@@ -26,6 +26,9 @@
 	  <Property name="ForceReload" type="bool" defaultvalue="False" display="Force Reloading" alwaysinclude="true">
 		<HelpText>Reload savefile when the title screen loads no matter what (ignores button inputs).</HelpText>
 	  </Property>
+	  <Property name="SkipEmblems" type="bool" defaultvalue="False" display="Skip Emblems" alwaysinclude="true">
+		<HelpText>Set to True to enable emblem skip glitch. When true, you will not experience the emblem unlock animation after completing a level for the first time.</HelpText>
+	  </Property>
     </Group>
   </Groups>
 </ConfigSchema>
